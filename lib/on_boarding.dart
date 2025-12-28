@@ -29,6 +29,9 @@ class OnBoarding extends StatelessWidget {
                 ),
                 Spacer(),
                 CustomBottomNavBar(text: "Explore", screen: Explore()),
+                SizedBox(
+                  height: 40,
+                )
               ],
             ),
           ),

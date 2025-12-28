@@ -2,33 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_3d_controller/flutter_3d_controller.dart';
 import 'package:space_app/core/theme/theme_manager.dart';
 import 'package:space_app/custom_icon_button.dart';
+import 'package:space_app/planet.dart';
 import 'core/gen/assets.gen.dart';
 import 'core/theme/app_color.dart';
 
+// ignore: must_be_immutable
 class Details extends StatelessWidget {
-  const Details({super.key});
+  int index = 0;
+  Details({super.key, required this.index});
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        leading: Padding(
-          padding: EdgeInsetsGeometry.all(4),
-          child: CustomIconButton(
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            icon: Icon(Icons.arrow_back),
-          ),
-        ),
-        title: Text(
-          "Earth",
-          textAlign: TextAlign.center,
-          style: ThemeManager.themeManager.textTheme.titleLarge,
-        ),
-        centerTitle: true,
-      ),
       backgroundColor: AppColors.black,
       body: Stack(
         children: [
@@ -44,45 +29,74 @@ class Details extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       spacing: 24,
                       children: [
+                        SizedBox(
+                          height: 50,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              Align(
+                                alignment: Alignment.centerLeft,
+                                child: CustomIconButton(
+                                  onPressed: () {
+                                    Navigator.pop(context);
+                                  },
+                                  icon: Icon(Icons.arrow_back),
+                                ),
+                              ),
+                              Text(
+                                planetList[index].name,
+                                textAlign: TextAlign.center,
+                                style: ThemeManager
+                                    .themeManager
+                                    .textTheme
+                                    .titleLarge,
+                              ),
+                            ],
+                          ),
+                        ),
+
                         Text(
-                          "Earth: Our Blue Marble",
+                          planetList[index].title,
                           style: ThemeManager.themeManager.textTheme.titleLarge,
                         ),
                         SizedBox(
-                          height: 300,
-                          child: Flutter3DViewer(src: "assets/3d/earth.glb"),
+                          height: 400,
+                          width: 400,
+                          child: Flutter3DViewer(
+                            src: planetList[index].src3dModel,
+                          ),
                         ),
                         Text(
                           "About :",
                           style: ThemeManager.themeManager.textTheme.titleLarge,
                         ),
                         Text(
-                          "Earth is the only known planet in the universe that supports life. Its unique combination of factors, including liquid water, a breathable atmosphere, and a suitable distance from the Sun, has created the ideal conditions for the development of complex organisms. Earth's magnetic field protects it from harmful solar radiation, and its atmosphere helps to regulate temperature and weather patterns.",
+                          planetList[index].description,
                           style: ThemeManager.themeManager.textTheme.bodyLarge
                               ?.copyWith(fontWeight: FontWeight.normal),
                         ),
                         Text(
-                          "Distance from Sun (km) : 149598026",
+                          "Distance from Sun (km) : ${planetList[index].distanceFromSun}",
                           style: ThemeManager.themeManager.textTheme.bodyLarge,
                         ),
                         Text(
-                          "Length of Day (hours) : 23.93",
+                          "Length of Day (hours) : ${planetList[index].lengthOfDay}",
                           style: ThemeManager.themeManager.textTheme.bodyLarge,
                         ),
                         Text(
-                          "Orbital Period (Earth years) : 1 ",
+                          "Orbital Period (Earth years) : ${planetList[index].orbitalPeriod} ",
                           style: ThemeManager.themeManager.textTheme.bodyLarge,
                         ),
                         Text(
-                          "Radius (km) : 6371",
+                          "Radius (km) : ${planetList[index].radius}",
                           style: ThemeManager.themeManager.textTheme.bodyLarge,
                         ),
                         Text(
-                          "Gravity (m/s²) : 9.81",
+                          "Gravity (m/s²) : ${planetList[index].gravity}",
                           style: ThemeManager.themeManager.textTheme.bodyLarge,
                         ),
                         Text(
-                          "Surface Area (km²) : 5.10 × 10⁸",
+                          "Surface Area (km²) : ${planetList[index].surfaceArea}",
                           style: ThemeManager.themeManager.textTheme.bodyLarge,
                         ),
                       ],

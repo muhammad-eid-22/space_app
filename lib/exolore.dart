@@ -3,15 +3,24 @@ import 'package:space_app/core/theme/theme_manager.dart';
 import 'package:space_app/custom_bottom_nav_bar.dart';
 import 'package:space_app/custom_icon_button.dart';
 import 'package:space_app/details.dart';
+import 'package:space_app/planet.dart';
 
 import 'core/gen/assets.gen.dart';
 import 'core/theme/app_color.dart';
 
-class Explore extends StatelessWidget {
+class Explore extends StatefulWidget {
   const Explore({super.key});
 
   @override
+  State<Explore> createState() => _ExploreState();
+}
+
+class _ExploreState extends State<Explore> {
+  int index = 0;
+  @override
   Widget build(BuildContext context) {
+    var height = MediaQuery.of(context).size.height;
+    var width = MediaQuery.of(context).size.width;
     return Scaffold(
       backgroundColor: AppColors.black,
       body: Stack(
@@ -24,10 +33,9 @@ class Explore extends StatelessWidget {
             ],
           ),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Container(
+              margin: EdgeInsets.all(16),
               child: Column(
-                spacing: 24,
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
@@ -35,43 +43,49 @@ class Explore extends StatelessWidget {
                     "Explore",
                     style: ThemeManager.themeManager.textTheme.titleLarge,
                   ),
-                  Spacer(),
+                  SizedBox(height: height*0.07),
                   Text(
                     "Which planet would you like to explore?",
                     style: ThemeManager.themeManager.textTheme.titleLarge,
                   ),
-                  Assets.images.earth.image(),
+                  SizedBox(height: height*0.06),
+                  SizedBox(
+                    height: height*0.4,
+                    width: double.infinity,
+                    child: Image.asset(planetList[index].srcImage),
+                  ),
+                  SizedBox(height: height*0.03),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       CustomIconButton(
                         onPressed: () {
-                          Navigator.pop(context);
+                          setState(() {
+                            if (index > 0) index--;
+                          });
                         },
                         icon: Icon(Icons.arrow_back),
                       ),
                       Text(
-                        "Earth",
+                        planetList[index].name,
                         style: ThemeManager.themeManager.textTheme.titleLarge,
                       ),
                       CustomIconButton(
                         onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => Details(),
-                            ),
-                          );
+                          setState(() {
+                            if (index < planetList.length - 1) index++;
+                          });
                         },
                         icon: Icon(Icons.arrow_forward),
                       ),
                     ],
                   ),
-                  Spacer(),
+                  SizedBox(height: height*0.04),
                   CustomBottomNavBar(
-                    text: "Explore Earth",
-                    screen: Details(),
+                    text: "Explore ${planetList[index].name}",
+                    screen: Details(index: index),
                   ),
+                  SizedBox(height: height*0.04),
                 ],
               ),
             ),
